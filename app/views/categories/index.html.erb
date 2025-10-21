@@ -1,0 +1,16 @@
+<h1>Hi from categories index</h1>
+<% @categories.each do |category|%>
+    <h4><%= link_to "#{category.name} : #{category.priority}", new_category_steps_path(category) %></h4>
+  <% category.steps.each do |step| %>
+    <ul>
+      <li><%= step.name%></li>
+    </ul>
+  <% end %>
+<% end %>
+
+<%= simple_form_for @category do |f| %>
+  <%= f.input :name %>
+  <%= f.submit %>
+<% end %>
+
+<%= link_to "next", goal_availabilities_path %>

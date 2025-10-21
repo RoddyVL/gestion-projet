@@ -1,0 +1,5 @@
+<% @goals.each do |goal| %>
+  <h3><%= goal.name %>: <%= goal.description %></h3>
+<% end %>
+
+<%= link_to 'planifier un nouvel objectif', new_goals_path %>

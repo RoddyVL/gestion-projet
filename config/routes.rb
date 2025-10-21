@@ -7,5 +7,18 @@ Rails.application.routes.draw do
   get "up" => "rails/health#show", as: :rails_health_check
 
   # Defines the root path route ("/")
-  # root "posts#index"
+  root to: "goals#new"
+
+  get "goals", to: "goals#index", as: :goals
+  get "/goals/new", to: "goals#new", as: :new_goals
+  post "/goals", to: "goals#create"
+
+  get "goals/:goal_id/categories", to: "categories#index", as: :categories
+  post "goals/:goal_id/categories", to: "categories#create"
+
+  get "/categories/:category_id/steps/new", to: "steps#new", as: :new_category_steps
+  post "/categories/:category_id/steps", to: "steps#create", as: :category_steps
+
+  get "/goals/:goal_id/availabilities", to: "availabilities#index", as: :goal_availabilities
+  post "/goals/:goal_id/availabilities", to: "availabilities#create", as:  :goal_availability
 end

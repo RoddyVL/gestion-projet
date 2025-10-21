@@ -72,3 +72,7 @@ group :test do
 end
 
 gem "devise", "~> 4.9"
+
+gem 'simple_form'
+gem 'bootstrap', '~> 5.3.3'
+gem 'sassc-rails'

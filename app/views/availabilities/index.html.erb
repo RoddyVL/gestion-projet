@@ -1,0 +1,19 @@
+<h1>hello from availabilities index</h1>
+
+<%= simple_form_for [@goal, @availability] do |f| %>
+  <%= f.input :day_of_week %>
+  <%= f.input :start_time %>
+  <%= f.input :end_time %>
+  <%= f.submit %>
+<% end %>
+
+<% if @availabilities %>
+  <% @availabilities.each do |availability| %>
+    <ul>
+      <li><%= availability.day_of_week %> : <%= availability.start_time %></li>
+    </ul>
+  <% end %>
+<% end %>
+
+<%= link_to 'planifier', goals_path, class: 'btn' %>
+<%= link_to 'retour', categories_path %>

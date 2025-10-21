@@ -27,7 +27,7 @@ ActiveRecord::Schema[7.1].define(version: 2025_10_15_173224) do
   create_table "categories", force: :cascade do |t|
     t.string "name"
     t.integer "priority"
-    t.integer "status"
+    t.integer "status", default: 0, null: false
     t.bigint "goal_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
@@ -37,6 +37,7 @@ ActiveRecord::Schema[7.1].define(version: 2025_10_15_173224) do
   create_table "goals", force: :cascade do |t|
     t.string "name"
     t.text "description"
+    t.boolean "achieved?", default: true, null: false
     t.bigint "user_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
@@ -46,8 +47,8 @@ ActiveRecord::Schema[7.1].define(version: 2025_10_15_173224) do
   create_table "steps", force: :cascade do |t|
     t.string "name"
     t.text "description"
-    t.time "duration"
-    t.boolean "completed", default: false
+    t.integer "duration"
+    t.boolean "completed", default: false, null: false
     t.integer "priority"
     t.bigint "category_id", null: false
     t.datetime "created_at", null: false

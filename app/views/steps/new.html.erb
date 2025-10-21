@@ -1,0 +1,15 @@
+<h1><%= @category.name %></h1>
+
+<% @steps.each do |step| %>
+  <ul>
+    <li><%= step.name %></li>
+  </ul>
+<% end %>
+
+<%= simple_form_for [@category, @step] do |f| %>
+  <%= f.input :name %>
+  <%= f.input :duration %>
+  <%= f.button :submit %>
+<% end %>
+
+<%= link_to "retour", categories_path(@category.goal), class:'btn'%>
