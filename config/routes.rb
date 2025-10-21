@@ -7,7 +7,7 @@ Rails.application.routes.draw do
   get "up" => "rails/health#show", as: :rails_health_check
 
   # Defines the root path route ("/")
-  root to: "goals#new"
+  root to: "goals#index"
 
   get "goals", to: "goals#index", as: :goals
   get "/goals/new", to: "goals#new", as: :new_goals
