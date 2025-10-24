@@ -21,4 +21,6 @@ Rails.application.routes.draw do
 
   get "/goals/:goal_id/availabilities", to: "availabilities#index", as: :goal_availabilities
   post "/goals/:goal_id/availabilities", to: "availabilities#create", as:  :goal_availability
+
+  post "/goals/:goal_id/work_sessions", to: "work_sessions#create", as: :goal_work_sessions
 end
